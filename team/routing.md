@@ -2,20 +2,20 @@
 
 ตรวจรหัสโมเดลด้วย `orca agent models --agent <id> --json` เมื่อ 2026-12-06 (Orca 1.4.291)
 
-**ผู้ใช้กำหนด 2026-12-07:** Worker (ผู้เขียนโค้ด) = Antigravity `gemini-4-hydrogen` `xhigh` · Reviewer = Claude `claude-opus-5-5` `high` · ทำงานโดยแตก worktree ต่อหนึ่งงาน
+**ผู้ใช้กำหนด 2026-12-07:** Worker (ผู้เขียนโค้ด) = Antigravity `gemini-4-hydrogen` `high` (เดิมกำหนด `xhigh` แต่ Orca ปฏิเสธ ผู้ใช้เลือก `high`) · Reviewer = Claude `claude-opus-5-5` `high` · ทำงานโดยแตก worktree ต่อหนึ่งงาน
 
 | บทบาท | `--agent` | `--model` | `--effort` | สถานะ |
 |---|---|---|---|---|
 | Product Lead | (เซสชันหลักที่คุยกับผู้ใช้) | ตั้งด้วย `/model` แนะนำ `claude-opus-5-5` | – | ใช้งานได้ |
 | UX/UI Designer | `claude` | `claude-sonnet-5-5` | `high` | รหัสโมเดลยืนยันแล้ว |
-| Embedded/IoT Engineer | `antigravity` | `gemini-4-hydrogen` | `xhigh` | รหัสโมเดลยืนยันแล้ว |
-| Full-stack Engineer | `antigravity` | `gemini-4-hydrogen` | `xhigh` | รหัสโมเดลยืนยันแล้ว |
-| AI/Data Engineer | `antigravity` | `gemini-4-hydrogen` | `xhigh` | รหัสโมเดลยืนยันแล้ว (OpenCode ใช้เฉพาะเมื่อผู้ใช้สั่ง ดู "สถานะ OpenCode") |
+| Embedded/IoT Engineer | `antigravity` | `gemini-4-hydrogen` | `high` | รหัสโมเดลยืนยันแล้ว |
+| Full-stack Engineer | `antigravity` | `gemini-4-hydrogen` | `high` | รหัสโมเดลยืนยันแล้ว |
+| AI/Data Engineer | `antigravity` | `gemini-4-hydrogen` | `high` | รหัสโมเดลยืนยันแล้ว (OpenCode ใช้เฉพาะเมื่อผู้ใช้สั่ง ดู "สถานะ OpenCode") |
 | QA/Verifier (Review) | `claude` | `claude-opus-5-5` | `high` | รหัสโมเดลยืนยันแล้ว |
 | Docs & Pitch Writer | `claude` | `claude-sonnet-5-5` | `high` | รหัสโมเดลยืนยันแล้ว |
 
 หมายเหตุ
-- Orca รับ `--effort` ของ `claude` แล้ว (ทดสอบ 2026-12-07) ส่วน `antigravity` `xhigh` ยังไม่ได้ทดสอบ ถ้า Orca ปฏิเสธ ให้แจ้งผู้ใช้ก่อนเปลี่ยนค่า
+- Orca รับ `--effort` ของ `claude` แล้ว (ทดสอบ 2026-12-07) ส่วน `antigravity` `gemini-4-hydrogen` ใช้ `high` ได้ แต่ `xhigh` ถูกปฏิเสธ (2026-12-07) แม้ `orca agent models` จะแสดงว่ามี ถ้าค่าอื่นถูกปฏิเสธ ให้แจ้งผู้ใช้ก่อนเปลี่ยน
 - Worker ทุกบทบาทใช้โมเดลเดียวกัน จึงใช้โควตา Antigravity ก้อนเดียวกัน ถ้าชนลิมิตให้แจ้งผู้ใช้ ห้ามสลับโมเดลเอง
 - **ห้ามเลือก Fable** รายการโมเดลของ `claude` มี `claude-fable-*` และ alias `fable` อยู่ ห้ามใช้ทั้งหมด
 
@@ -23,7 +23,7 @@
 
 ```text
 # ผู้เขียนโค้ด: worktree ใหม่ต่อหนึ่งงาน
-orca orchestration worker-start --spec-file <spec> --worktree new-child --name <task> --base-branch <สาขารวม> --agent antigravity --model gemini-4-hydrogen --effort xhigh --json
+orca orchestration worker-start --spec-file <spec> --worktree new-child --name <task> --base-branch <สาขารวม> --agent antigravity --model gemini-4-hydrogen --effort high --json
 
 # ผู้ตรวจ: เปิด Claude ใน worktree ของงานนั้น (คนละตระกูลกับผู้เขียน)
 orca orchestration worker-start --spec-file <review-spec> --worktree <selector ของงานนั้น> --agent claude --model claude-opus-5-5 --effort high --json

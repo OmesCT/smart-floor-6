@@ -49,7 +49,7 @@
 | `audio.wav` | 16 kHz mono 16-bit ตามเวลาจริง | Pi → ประมวลผล |
 | `button_events.jsonl` | บรรทัดละ `{desk_id, seq, received_at}` (ISO 8601, +07:00) และ `desk_id` คือโต๊ะ ไม่ใช่คน | `buttons/pi_reader/` → `pi/` |
 | `confusion.json` | `events: [{session_id, t_s, desk_id, seq}]` โดย `t_s` คือวินาทีจาก `started_at` `pi/` เป็นผู้ตัดช่วงตาม session ต้องมีไฟล์เสมอ ไม่มีการกดให้ส่ง `events: []` | Pi → ประมวลผล |
-| upload | `POST /sessions` แบบ multipart: `session.json`, `audio.wav`, `confusion.json` header `X-Session-Id` ส่งซ้ำได้ ตอบ 200 เสมอเมื่อได้รับครบ | Pi → ประมวลผล |
+| upload | `POST /sessions` แบบ multipart: `session.json`, `audio.wav`, `confusion.json` header `X-Session-Id` ส่งซ้ำได้ ตอบ 200 เมื่อได้รับครบและผ่าน `validate_upload` (รวม upload ซ้ำ) ตอบ 400/422 พร้อม `errors` เมื่อข้อมูลผิดถาวร Pi ไม่ส่งซ้ำและย้ายไป `failed/` รหัสอื่น เน็ตหลุด หรือ timeout ให้ส่งซ้ำ | Pi → ประมวลผล |
 | สถานะ session | `received → processed → sent` ต่อ `session_id` upload ซ้ำให้ทำต่อจากขั้นที่ค้าง ขั้น `sent` ส่ง webhook ได้ครั้งเดียว | ภายในประมวลผล |
 | คำสั่งส่ง | `teams/` มีคำสั่ง `send <session_dir>` คืน exit 0 เมื่อ webhook รับแล้ว `pipeline/` เป็นผู้เรียกและบันทึกสถานะ | `pipeline/` → `teams/` |
 | `transcript.json` | `segments: [{start, end, text}]` วินาทีจาก `started_at` | ภายในประมวลผล |
@@ -123,7 +123,7 @@
 | T0b | Schema และตัวอย่างของ `teams_payload.json` | `contracts/` | เฟส 0 (flow จริง), เฟส 0.5 | ตัวอย่างตรงกับที่ flow จริงรับได้ |
 | T1 | รับ upload, ถอดเสียง (แบ่งช่วงด้วย VAD โดยคงเวลาเดิม), สรุป, สถานะ session, ลบเสียงเมื่อครบกำหนด | `pipeline/` | T0 | จาก wav ที่สร้างได้ผลผ่าน schema, upload ซ้ำทำต่อจากขั้นที่ค้าง, รายงาน CER และเวลา, เปลี่ยนโมเดลจาก config |
 | T2 | คำสั่ง `send`: สร้าง `teams_payload.json` และส่ง webhook | `teams/` | T0b | ไม่เกิน 24 KB, ถึง Teams ทดสอบจริง, คนกดอนุมัติแล้วโพสต์, ไม่ส่งการ์ดซ้ำ, URL/key/ปลายทางมาจาก env |
-| T3a | ตัวอัด: ตาราง/ปุ่ม, อัด, LED, OLED, คิวส่งซ้ำ, ตัด `button_events.jsonl` ตาม session | `pi/` | T0 | เทสต์กับอุปกรณ์จำลองผ่าน รวมเน็ตหลุดและรีสตาร์ตกลางคัน (ได้ session ใหม่), ลบเสียงบน Pi เมื่อได้ 200 และลบไฟล์ค้างคิวเกินกำหนด |
+| T3a | ตัวอัด: ตาราง/ปุ่ม, อัด, LED, OLED, คิวส่งซ้ำ, ตัด `button_events.jsonl` ตาม session | `pi/` | T0 | เทสต์กับอุปกรณ์จำลองผ่าน รวมเน็ตหลุดและรีสตาร์ตกลางคัน (ได้ session ใหม่), ลบเสียงบน Pi เมื่อได้ 200, ย้ายไป `failed/` เมื่อได้ 400/422 และลบไฟล์ค้างคิวหรือใน `failed/` เมื่อเกินกำหนด |
 | T3b | ติดตั้งบน Pi จริงกับ UM2 | `pi/` | T3a, มีของ | อัด 90 นาทีได้ไฟล์ครบ ดึงปลั๊กแล้วบูตมาส่งต่อได้ |
 | T4 | firmware ปุ่มและตัวรับ, ตัวอ่าน serial ที่เขียน `button_events.jsonl` (อยู่ใน `buttons/pi_reader/` เท่านั้น) | `buttons/` | T0 | คอมไพล์ผ่าน, มี ACK และส่งซ้ำ, ช่องสัญญาณคงที่, กันซ้ำด้วย `seq`, เสียบ USB ใหม่ยังทำงาน, วัด latency 100 ครั้งขึ้นไปบนชั้น 6 (p50/p95) |
 | T4b | ใส่ช่วงที่งงในสรุปและการ์ด | `pipeline/`, `teams/` | T1, T2, T4 | จาก `confusion.json` ตัวอย่างเห็น `confusion_peaks` ในการ์ด |
@@ -132,7 +132,7 @@
 | T6b | ตาราง, PIR/mmWave, รายงาน | `room/` | T6a | ทำงานตามตารางและปิดเมื่อไม่มีคนบนอุปกรณ์จริง |
 | T7 | MCP server: `send_summary(session_id, section)`, `create_quiz(session_id, count)` | `mcp/` | T1, T2 | ทดสอบด้วย MCP Inspector, ถามยืนยันก่อนส่ง, ส่งผ่าน flow เดิม |
 
-**วงรอบต่อหนึ่งงาน:** Product Lead เขียน spec → Worker (Antigravity `gemini-4-hydrogen` `xhigh`) ใน worktree ใหม่ → Reviewer (Claude `claude-opus-5-5` `high`) ใน worktree นั้น → แก้จนผ่าน → ผู้ใช้อนุมัติ merge (คำสั่งอยู่ใน `team/routing.md`)
+**วงรอบต่อหนึ่งงาน:** Product Lead เขียน spec → Worker (Antigravity `gemini-4-hydrogen` `high`) ใน worktree ใหม่ → Reviewer (Claude `claude-opus-5-5` `high`) ใน worktree นั้น → แก้จนผ่าน → ผู้ใช้อนุมัติ merge (คำสั่งอยู่ใน `team/routing.md`)
 
 **งานที่คนต้องทำเอง:** ขออนุญาต, ซื้อของ, สร้าง flow ใน Power Automate, ต่อสาย, ทดสอบหน้างาน
 

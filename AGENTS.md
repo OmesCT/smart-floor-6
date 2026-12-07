@@ -14,7 +14,7 @@
 
 ## กฎ
 
-1. **ผู้เขียนโค้ดคือเอเจนต์สาย coder เท่านั้น** Worker = Antigravity `gemini-4-hydrogen` effort `xhigh` (OpenCode ใช้เฉพาะเมื่อผู้ใช้สั่ง) Reviewer = Claude `claude-opus-5-5` effort `high` เอเจนต์สาย Claude ไม่เขียนโค้ดผลิตภัณฑ์ ยกเว้นแก้เล็กน้อยที่ผู้ใช้อนุมัติ
+1. **ผู้เขียนโค้ดคือเอเจนต์สาย coder เท่านั้น** Worker = Antigravity `gemini-4-hydrogen` effort `high` (OpenCode ใช้เฉพาะเมื่อผู้ใช้สั่ง) Reviewer = Claude `claude-opus-5-5` effort `high` เอเจนต์สาย Claude ไม่เขียนโค้ดผลิตภัณฑ์ ยกเว้นแก้เล็กน้อยที่ผู้ใช้อนุมัติ
 2. **ห้ามใช้โมเดลตระกูล Fable ทุกกรณี** ทุก agent ทุกบทบาท ทั้งชื่อเต็ม (`claude-fable-*`) และ alias (`fable`)
 3. **Review ต้องมาจากคนละตระกูลกับผู้เขียน** โค้ดที่ Antigravity/OpenCode เขียน ให้ Claude ตรวจ ไม่มีใครอนุมัติงานตัวเอง
 4. **ทำ MVP ก่อน** ทุกเฟสต้องตัดทิ้งได้โดยงานที่เหลือยังสมบูรณ์ ถ้าขอบเขตใหญ่เกินเวลา ให้แจ้ง Product Lead ทันที

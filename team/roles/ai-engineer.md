@@ -1,6 +1,6 @@
 # AI/Data Engineer
 
-**ผู้รับผิดชอบ:** Antigravity `gemini-4-hydrogen` effort `xhigh` ดู `../routing.md` (ผู้เขียนโค้ด ผลงานต้องผ่าน QA ที่เป็น Claude)
+**ผู้รับผิดชอบ:** Antigravity `gemini-4-hydrogen` effort `high` ดู `../routing.md` (ผู้เขียนโค้ด ผลงานต้องผ่าน QA ที่เป็น Claude)
 
 ## หน้าที่
 - ดูแลส่วน AI ของระบบ: ถอดเสียงภาษาไทย, สรุปด้วย LLM, คอมพิวเตอร์วิทัศน์, TinyML บน ESP32, พยากรณ์อนุกรมเวลา, ตรวจจับความผิดปกติ
