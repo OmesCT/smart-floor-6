@@ -4,7 +4,7 @@
 
 ## 0. อ่านก่อน 3 ข้อ
 
-1. **ไฟล์งานอยู่ในสาขา `OmesCT/aiot-maejo-hackathon-ideas`** ที่ `C:\Users\Administrator\orca\workspaces\Embeded_System\pomfret` ยัง**ไม่อยู่ใน `main`** ถ้าเปิด `C:\Users\Administrator\Documents\Embeded_System` จะไม่เห็นโฟลเดอร์ `hackathon/` และยังไม่ได้ push
+1. **ย้ายเป็น repo แยกแล้ว (7 ธ.ค. 2026):** `C:\Users\Administrator\Documents\Smart-Floor-6` สาขา `main` (บน GitHub: `OmesCT/smart-floor-6`) ไฟล์ที่เคยอยู่ใต้ `hackathon/` ตอนนี้อยู่ที่รากของ repo ถ้าเอกสารเก่าหรือรายงานตรวจอ้าง `hackathon/...` ให้ตัดคำนั้นออก งาน ADC/DAC ใน `Documents\Embeded_System` ไม่เกี่ยวข้อง ห้ามแตะ
 2. **ผู้ใช้เอนมาทาง P1 อย่างเดียว** ("เอาแค่ P1 Project น่าจะดีกว่านะ") แต่โจทย์เดิมให้ส่ง 3 โปรเจกต์ ยังไม่ได้ถามอาจารย์ `PLAN.md` จึงยังมี P2/P3 อย่าลบหรือเริ่มทำ P2/P3 จนกว่าผู้ใช้สั่ง
 3. **ยังไม่มีระบบที่ใช้งานได้** ที่เสร็จคือแผน รูปแบบข้อมูลกลาง (T0) และสไลด์
 
@@ -32,12 +32,12 @@
 ตรวจว่า T0 ยังใช้ได้ (รันที่รากรีโป ต้องได้ 49 passed):
 
 ```powershell
-python -m venv hackathon\.venv
-hackathon\.venv\Scripts\pip install -r hackathon\contracts\requirements.txt
-hackathon\.venv\Scripts\python -m pytest hackathon\contracts -q
+python -m venv .venv
+.venv\Scripts\pip install -r contracts\requirements.txt
+.venv\Scripts\python -m pytest contracts -q
 ```
 
-## 3. อ่านไฟล์ตามลำดับนี้ (ใน `hackathon/`)
+## 3. อ่านไฟล์ตามลำดับนี้ (ที่รากของ repo)
 
 1. `AGENTS.md` กฎของทีม
 2. `PLAN.md` ขอบเขต สถาปัตยกรรม สัญญาข้อมูล (ข้อ 4) เฟสและงาน (ข้อ 5–6)
