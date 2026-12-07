@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartfloor6.mju.local/contracts/confusion.schema.json",
+  "title": "Smart Floor 6 Session Confusion Events",
+  "description": "Confusion button events sliced to a lecture session, with t_s measured in seconds from started_at.",
+  "type": "object",
+  "required": ["session_id", "events"],
+  "additionalProperties": false,
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "pattern": "^[0-9]{8}-[0-9]{6}-[a-z0-9]+-[a-z0-9]+$"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["session_id", "t_s", "desk_id", "seq"],
+        "additionalProperties": false,
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9]{8}-[0-9]{6}-[a-z0-9]+-[a-z0-9]+$"
+          },
+          "t_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "desk_id": {
+            "type": "string",
+            "pattern": "^desk-[0-9]{2,3}$"
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

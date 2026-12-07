@@ -1,0 +1,63 @@
+{
+  "session_id": "20261207-090000-cs101-01",
+  "topics": [
+    {
+      "title": "เปรียบเทียบ Stack และ Queue",
+      "start": 0.0,
+      "points": [
+        "Stack ทำงานแบบ LIFO (Last-In, First-Out)",
+        "Queue ทำงานแบบ FIFO (First-In, First-Out)"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "FIFO",
+      "meaning": "โครงสร้างข้อมูลที่นำสมาชิกที่เข้ามาก่อนออกไปประมวลผลก่อน"
+    },
+    {
+      "term": "LIFO",
+      "meaning": "โครงสร้างข้อมูลที่นำสมาชิกที่เข้ามาหลังสุดออกไปประมวลผลก่อน"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "โครงสร้างข้อมูลแบบ Queue ใช้หลักการใดในการนำข้อมูลออก",
+      "choices": ["FIFO", "LIFO", "Random", "Priority Only"],
+      "answer": 0
+    },
+    {
+      "question": "โครงสร้างข้อมูลแบบ Stack ใช้หลักการใด",
+      "choices": ["FIFO", "LIFO", "Round Robin", "Hash"],
+      "answer": 1
+    },
+    {
+      "question": "การเพิ่มข้อมูลลงท้ายของ Queue มักเรียกว่าอะไร",
+      "choices": ["Pop", "Peek", "Enqueue", "Push"],
+      "answer": 2
+    },
+    {
+      "question": "การนำข้อมูลออกจากด้านบนสุดของ Stack เรียกว่าอะไร",
+      "choices": ["Enqueue", "Dequeue", "Insert", "Pop"],
+      "answer": 3
+    },
+    {
+      "question": "ข้อใดเหมาะกับการใช้ Queue มากที่สุด",
+      "choices": [
+        "การจัดลำดับคิวงานพิมพ์เอกสาร",
+        "การย้อนกลับประวัติการกด Undo",
+        "การตรวจสอบวงเล็บเปิด-ปิด",
+        "การเก็บ call stack ของฟังก์ชัน"
+      ],
+      "answer": 0
+    }
+  ],
+  "confusion_peaks": [
+    {
+      "start": 1.75,
+      "end": 3.0,
+      "count": 2,
+      "explanation": "นักศึกษาอาจสับสนระหว่างลำดับเข้า-ออกของ FIFO กับ LIFO"
+    }
+  ]
+}

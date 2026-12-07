@@ -1,0 +1,17 @@
+# Secrets and local environment configuration
+.env
+.env.*
+!.env.example
+
+# Audio files (never commit real or synthetic WAV files)
+*.wav
+
+# Virtual environments
+.venv/
+venv/
+
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/

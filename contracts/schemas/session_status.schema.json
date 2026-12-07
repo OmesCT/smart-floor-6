@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartfloor6.mju.local/contracts/session_status.schema.json",
+  "title": "Smart Floor 6 Session Processing Status",
+  "description": "Tracks idempotent pipeline state per session_id: received -> processed -> sent.",
+  "type": "object",
+  "required": ["session_id", "status", "updated_at"],
+  "additionalProperties": false,
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "pattern": "^[0-9]{8}-[0-9]{6}-[a-z0-9]+-[a-z0-9]+$"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["received", "processed", "sent"]
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?\\+07:00$"
+    },
+    "received_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?\\+07:00$"
+    },
+    "processed_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?\\+07:00$"
+    },
+    "sent_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?\\+07:00$"
+    },
+    "error": {
+      "type": ["string", "null"]
+    }
+  }
+}
