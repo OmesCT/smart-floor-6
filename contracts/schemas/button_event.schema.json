@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartfloor6.mju.local/contracts/button_event.schema.json",
+  "title": "Smart Floor 6 Button Event (JSONL line)",
+  "description": "Schema for each line in button_events.jsonl produced by buttons/pi_reader/.",
+  "type": "object",
+  "required": ["desk_id", "seq", "received_at"],
+  "additionalProperties": false,
+  "properties": {
+    "desk_id": {
+      "type": "string",
+      "pattern": "^desk-[0-9]{2,3}$"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "received_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?\\+07:00$"
+    }
+  }
+}

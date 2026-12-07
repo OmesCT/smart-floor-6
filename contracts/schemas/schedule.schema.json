@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartfloor6.mju.local/contracts/schedule.schema.json",
+  "title": "Smart Floor 6 Class Schedule",
+  "description": "Weekly recurring class schedule consumed by the Raspberry Pi recorder (+07:00 local time).",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["day", "start", "end", "course", "section"],
+    "additionalProperties": false,
+    "properties": {
+      "day": {
+        "type": "string",
+        "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+      },
+      "start": {
+        "type": "string",
+        "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+      },
+      "end": {
+        "type": "string",
+        "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+      },
+      "course": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9 _-]*$"
+      },
+      "section": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9 _-]*$"
+      }
+    }
+  }
+}

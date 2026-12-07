@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartfloor6.mju.local/contracts/session.schema.json",
+  "title": "Smart Floor 6 Session Metadata",
+  "description": "Metadata for a single recorded lecture session. started_at is the timestamp of the first sample in audio.wav.",
+  "type": "object",
+  "required": ["session_id", "course", "section", "started_at", "ended_at"],
+  "additionalProperties": false,
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "pattern": "^[0-9]{8}-[0-9]{6}-[a-z0-9]+-[a-z0-9]+$"
+    },
+    "course": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "section": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?\\+07:00$"
+    },
+    "ended_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?\\+07:00$"
+    }
+  }
+}

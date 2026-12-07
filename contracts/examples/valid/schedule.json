@@ -1,0 +1,16 @@
+[
+  {
+    "day": "mon",
+    "start": "09:00",
+    "end": "10:30",
+    "course": "CS101",
+    "section": "1"
+  },
+  {
+    "day": "wed",
+    "start": "13:00",
+    "end": "14:30",
+    "course": "CS202",
+    "section": "2"
+  }
+]
